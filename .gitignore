@@ -53,3 +53,26 @@ dkms.conf
 
 # debug information files
 *.dwo
+# CMake
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+_deps/
+CMakeUserPresets.json
+
+# Build directories
+build/
+build-*/
+cmake-build-*/
+out/
+
+/Makefile
+
+# clangd / tooling
+compile_commands.json
+.cache/

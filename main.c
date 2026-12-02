@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/ptrace.h>
+#include <sys/user.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -13,14 +15,39 @@ int main(int argc, char **argv) {
   pid_t child = fork();
   if (child < 0) {
     perror("Failed to fork");
+
     exit(EXIT_FAILURE);
   } else if (child == 0) {
+    ptrace(PTRACE_TRACEME, 0, NULL, NULL);
     execv(argv[1], &argv[1]);
     perror("Failed to execute");
     _exit(127);
-  } else {
-    wait(NULL);
   }
+  int status;
+  struct user_regs_struct regs;
+
+  if (waitpid(child, &status, 0) == -1) {
+    perror("waitpid");
+    return 1;
+  };
+  while (WIFSTOPPED(status)) {
+    if (ptrace(PTRACE_GETREGS, child, NULL, &regs) == -1) {
+      perror("ptrace(PTRACE_GETREGS)");
+      break;
+    }
+    printf("syscall %llu(0x%llx, 0x%llx, 0x%llx)\n", regs.orig_rax, regs.rdi,
+           regs.rsi, regs.rdx);
+
+    if (ptrace(PTRACE_SYSCALL, child, NULL, NULL) == -1) {
+      perror("ptrace(PTRACE_SYSCALL)");
+      break;
+    }
+    if (waitpid(child, &status, 0) == -1) {
+      perror("waitpid");
+      break;
+    }
+  }
+
   return 0;
 }
 
