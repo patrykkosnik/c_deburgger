@@ -41,6 +41,7 @@
 *.su
 *.idb
 *.pdb
+*.dwo
 
 # Kernel Module Compile Results
 *.mod*
@@ -51,8 +52,6 @@ Module.symvers
 Mkfile.old
 dkms.conf
 
-# debug information files
-*.dwo
 # CMake
 CMakeLists.txt.user
 CMakeCache.txt
@@ -64,6 +63,7 @@ install_manifest.txt
 CTestTestfile.cmake
 _deps/
 CMakeUserPresets.json
+Makefile
 
 # Build directories
 build/
@@ -71,8 +71,16 @@ build-*/
 cmake-build-*/
 out/
 
-/Makefile
-
 # clangd / tooling
 compile_commands.json
 .cache/
+
+# Nix / direnv
+.direnv/
+result
+result-*
+
+# Emacs
+*~
+\#*\#
+.#*
