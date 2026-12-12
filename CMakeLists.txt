@@ -27,9 +27,10 @@ target_compile_definitions(c_deburgger_options INTERFACE
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBEDIT REQUIRED IMPORTED_TARGET libedit)
-
+pkg_check_modules(CRITERION REQUIRED IMPORTED_TARGET criterion)
 
 add_subdirectory(util)   
+
 add_subdirectory(src)    
 add_subdirectory(tools)  
 
