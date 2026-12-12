@@ -1,31 +1,38 @@
-add_library(lib_c_deburgger lib_c_deburgger.c)
-add_library(c_deburgger::lib_c_deburgger ALIAS lib_c_deburgger)
 
-set_target_properties(
-  lib_c_deburgger
-  PROPERTIES OUTPUT_NAME c_deburgger
+add_library(c_deburgger_core
+  process.c
+)
+add_library(c_deburgger::core ALIAS c_deburgger_core)
+
+set_target_properties(c_deburgger_core PROPERTIES
+  OUTPUT_NAME c_deburgger
+  EXPORT_NAME core
 )
 
-target_compile_features(lib_c_deburgger PUBLIC c_std_99)
-target_include_directories(
-  lib_c_deburgger
+target_include_directories(c_deburgger_core
   PUBLIC
-  $<INSTALL_INTERFACE:include>
-  $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
   PRIVATE
-  ${CMAKE_SOURCE_DIR}/src/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
-include(GNUInstallDirs)
-install(
-  TARGETS lib_c_deburgger EXPORT c_deburgger-targets
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-  INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-) 
-install( DIRECTORY ${PROJECT_SOURCE_DIR}/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} )
-install(
+
+target_link_libraries(c_deburgger_core
+  PRIVATE
+    c_deburgger::util
+    $<BUILD_INTERFACE:c_deburgger_options>
+)
+
+install(TARGETS c_deburgger_core
   EXPORT c_deburgger-targets
+)
+
+install(DIRECTORY ${PROJECT_SOURCE_DIR}/include/
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)
+
+install(EXPORT c_deburgger-targets
   FILE c_deburgger-config.cmake
+  NAMESPACE c_deburgger::
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/c_deburgger
-) 
+)
