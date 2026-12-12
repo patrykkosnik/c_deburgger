@@ -1,5 +1,17 @@
 { pkgs ? import <nixpkgs> {} }:
+
 pkgs.mkShell {
-  nativeBuildInputs = [ pkgs.cmake pkgs.pkg-config pkgs.gdb ];
-  buildInputs = [ pkgs.libedit pkgs.cmocka ];
+  packages = with pkgs; [
+    cmake
+    pkg-config
+    criterion
+    libedit
+    cmocka
+    clang-tools
+    gdb
+  ];
+
+  shellHook = ''
+    export CMAKE_EXPORT_COMPILE_COMMANDS=ON
+  '';
 }
