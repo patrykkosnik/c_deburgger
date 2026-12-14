@@ -60,16 +60,25 @@ Process *process_launch(char *path) {
   }
 
   Process *proc = process_create(pid, true);
+  if (proc == NULL) {
+    perror("Failed to create process");
+    CHECK(-1);
+  }
   sreason_wait_on_signal(proc);
   return proc;
 }
 Process *process_attach(pid_t pid) {
   if (pid == 0) {
     perror("Invalid PID");
+    CHECK(-1);
   }
   CHECK(ptrace(PTRACE_ATTACH, pid, NULL, NULL));
 
   Process *proc = process_create(pid, false);
+  if (proc == NULL) {
+    perror("Failed to create process");
+    CHECK(-1);
+  }
   sreason_wait_on_signal(proc);
   return proc;
 }

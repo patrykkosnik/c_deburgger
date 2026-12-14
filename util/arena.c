@@ -7,6 +7,8 @@ struct Arena {
 
 Arena *arena_alloc(u64 size) {
   Arena *arena = (Arena *)malloc(size);
+  if (arena == NULL)
+    return NULL;
   arena->capacity = size;
   arena->pos = ARENA_BASE_POS;
 

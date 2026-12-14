@@ -36,8 +36,10 @@ void main_loop(Process *process) {
       line_str = line;
       add_history(line);
     }
-    if (line_str[0] != '\0')
-      handle_command(process, line_str);
+    if (line_str != NULL) {
+      if (line_str[0] != '\0')
+        handle_command(process, line_str);
+    }
   }
   free(line);
 }
@@ -47,7 +49,7 @@ Process *attach(int argc, char **argv) {
   int flag_check = strcmp(argv[1], "-p");
 
   if (argc == 3 && flag_check == 0) {
-    pid = atoi(argv[2]);
+    pid = (pid_t)strtol(argv[2], NULL, 10);
     return process_attach(pid);
   } else {
     char *program_path = argv[1];

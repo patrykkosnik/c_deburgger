@@ -17,7 +17,6 @@ Process *process_create(pid_t pid, bool terminate_at_end);
 Process *process_launch(char *path);
 Process *process_attach(pid_t pid);
 void process_destroy(Process *process);
-void process_kill(Process *process);
 void process_resume(Process *process);
 pid_t process_pid(Process *process);
 StopReason sreason_create(int wait_status);

@@ -20,12 +20,12 @@ typedef double f64;
 typedef i8 b8;
 typedef i32 b32;
 
-#define KiB(x) ((u64)x << 10)
-#define MiB(x) ((u64)x << 20)
-#define GiB(x) ((u64)x << 30)
+#define KiB(x) ((u64)(x) << 10)
+#define MiB(x) ((u64)(x) << 20)
+#define GiB(x) ((u64)(x) << 30)
 
-#define MIN(a, b) (a < b ? a : b)
-#define MAX(a, b) (a > b ? a : b)
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #define ALIGN_UP_POW2(n, p) (((u64)(n) + ((u64)(p) - 1)) & (~((u64)(p) - 1)))
 
